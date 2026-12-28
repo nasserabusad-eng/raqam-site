@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>سودوكو مصغّر 6×6 | نسخة سريعة وسهلة بالعربية | رقم</title>
+<meta name="description" content="العب سودوكو مصغّر 6×6 بالعربية مجاناً: نسخة أسرع وأسهل من سودوكو الكلاسيكي، مثالية لجولة سريعة. مجانية وتُلعب في المتصفح.">
+<meta name="keywords" content="سودوكو مصغر, سودوكو سريع, mini sudoku بالعربي, العاب منطق, سودوكو سهل">
+<link rel="canonical" href="https://raqam.ai/mini-sudoku">
+<meta property="og:title" content="سودوكو مصغّر 6×6 — رقم">
+<meta property="og:description" content="نسخة أسرع وأسهل من سودوكو الكلاسيكي.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="alternate" hreflang="en" href="https://raqam.ai/en/mini-sudoku">
+<link rel="alternate" hreflang="ar" href="https://raqam.ai/mini-sudoku">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/nav.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-93NPFB6NL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-93NPFB6NL6');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"سودوكو مصغّر","url":"https://raqam.ai/mini-sudoku","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .ms-wrap{max-width:380px;margin-inline:auto}
+  .ms-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;background:var(--line2);border:2px solid var(--line2);border-radius:12px;overflow:hidden}
+  .ms-cell{aspect-ratio:1;background:var(--card2);display:flex;align-items:center;justify-content:center;
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:clamp(16px,5.6vw,22px);color:#fff;cursor:pointer}
+  .ms-cell.given{color:var(--cyan);cursor:default}
+  .ms-cell.sel{background:rgba(34,211,238,.25)}
+  .ms-cell.bad{color:var(--red)}
+  .ms-cell.b-end{border-inline-end:2px solid var(--line2)}
+  .ms-cell.b-bottom{border-block-end:2px solid var(--line2)}
+  .ms-pad{display:flex;gap:7px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .ms-pad button{width:42px;height:42px;border-radius:10px;background:var(--card2);border:1px solid var(--line);color:#fff;font-family:"Cairo",sans-serif;font-weight:800;font-size:17px;cursor:pointer}
+  .ms-pad button:hover{border-color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap mast">
+  <a href="/" class="brand"><span class="mk">×</span><span class="word">رقم</span></a>
+  <button class="menu-btn" aria-label="القائمة" aria-expanded="false">&#9776;</button><nav class="nav"><a href="/">الرئيسية</a><a href="/games" class="on">الألعاب</a><a href="/times-tables">جدول الضرب</a><a href="/mental-math">الحساب الذهني</a><a href="/sudoku">سودوكو</a></nav>
+  <span class="grow"></span>
+  <a href="/en/mini-sudoku" class="lang-btn"><span class="ic">🌐</span>EN</a>
+</div></header>
+
+<main class="gamewrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> ← <a href="/games">الألعاب</a> ← سودوكو مصغّر</div>
+  <div class="ghero" style="display:flex;align-items:center;justify-content:center;font-size:72px">🔢</div>
+  <div class="gtitle"><h1>سودوكو مصغّر 6×6 🔢</h1><p>نسخة أسرع وأسهل من سودوكو — املأ كل صف وعمود وصندوق بالأرقام من 1 إلى 6 بدون تكرار</p></div>
+
+  <div class="ad ad-lead"><span class="lbl">مساحة إعلانية</span></div>
+
+  <div class="panel ms-wrap">
+    <div class="hud">
+      <div class="stat"><div class="l">الوقت</div><div class="v" id="time">00:00</div></div>
+      <div class="stat"><div class="l">الأفضل</div><div class="v" id="best">—</div></div>
+      <div class="stat"><div class="l">المحلولة</div><div class="v" id="solved">0</div></div>
+    </div>
+    <div class="ms-grid" id="grid"></div>
+    <div class="ms-pad" id="pad"></div>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn sec" id="newBtn">🔄 لغز جديد</button>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:26px;max-width:640px;margin-inline:auto">
+    <h2>كيف تلعب سودوكو مصغّر؟</h2>
+    <p>الشبكة مقسّمة إلى 6 صناديق، كل صندوق فيه 6 خانات (صفّان وثلاثة أعمدة). اضغط على خانة فارغة ثم اختر رقماً من 1 إلى 6 من لوحة الأرقام أسفل الشبكة. يجب ألا يتكرر أي رقم في نفس الصف أو العمود أو الصندوق. عند امتلاء الشبكة بشكل صحيح تفوز بالجولة! نسخة سريعة ومثالية لجولة قصيرة.</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="fine">© <span id="yr"></span> رقم (raqam.ai) — ألعاب الأرقام والذكاء بالعربية.</div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){
+  "use strict";
+  var BASE=[
+    [1,2,3,4,5,6],
+    [4,5,6,1,2,3],
+    [2,3,1,6,4,5],
+    [5,6,4,3,1,2],
+    [3,1,2,5,6,4],
+    [6,4,5,2,3,1]
+  ];
+  var gridEl=document.getElementById('grid'), padEl=document.getElementById('pad'), timeEl=document.getElementById('time'), bestEl=document.getElementById('best'), solvedEl=document.getElementById('solved');
+  var solution=[], puzzle=[], given=[], sel=-1, secs=0, timer=null, solvedCount=0, won=false;
+
+  var best=0; try{ best=parseInt(localStorage.getItem('raqam_minisudoku_best')||'0',10)||0; }catch(e){}
+  try{ solvedCount=parseInt(localStorage.getItem('raqam_minisudoku_count')||'0',10)||0; }catch(e){}
+  if(best>0) bestEl.textContent=fmtTime(best);
+  solvedEl.textContent=solvedCount;
+
+  function fmtTime(s){ var m=Math.floor(s/60), ss=s%60; return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss; }
+  function shuffle(arr){ for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
+
+  function genSolution(){
+    var digits=shuffle([1,2,3,4,5,6]);
+    var bandOrder=shuffle([0,1,2]);
+    var stackOrder=shuffle([0,1]);
+    var rowsInBand=[shuffle([0,1]),shuffle([0,1]),shuffle([0,1])];
+    var colsInStack=[shuffle([0,1,2]),shuffle([0,1,2])];
+    var g=[];
+    for(var bi=0;bi<3;bi++){
+      var band=bandOrder[bi];
+      for(var ri=0;ri<2;ri++){
+        var srcRow=band*2+rowsInBand[band][ri];
+        var newRow=[];
+        for(var si=0;si<2;si++){
+          var stack=stackOrder[si];
+          for(var ci=0;ci<3;ci++){
+            var srcCol=stack*3+colsInStack[stack][ci];
+            newRow.push(digits[BASE[srcRow][srcCol]-1]);
+          }
+        }
+        g.push(newRow);
+      }
+    }
+    if(Math.random()<0.5){
+      var t=[]; for(var c=0;c<6;c++){ var row=[]; for(var r=0;r<6;r++) row.push(g[r][c]); t.push(row); }
+      g=t;
+    }
+    return g;
+  }
+  function newPuzzle(){
+    solution=genSolution();
+    puzzle=[]; given=[];
+    var blanks=16;
+    var cells=[]; for(var r=0;r<6;r++) for(var c=0;c<6;c++) cells.push(r*6+c);
+    shuffle(cells);
+    var blankSet={}; for(var i=0;i<blanks;i++) blankSet[cells[i]]=true;
+    for(var r=0;r<6;r++){
+      var row=[], giv=[];
+      for(var c=0;c<6;c++){
+        var isBlank=blankSet[r*6+c];
+        row.push(isBlank?0:solution[r][c]);
+        giv.push(!isBlank);
+      }
+      puzzle.push(row); given.push(giv);
+    }
+    sel=-1; secs=0; won=false; timeEl.textContent='00:00';
+    clearInterval(timer); timer=setInterval(function(){ if(!won){ secs++; timeEl.textContent=fmtTime(secs); } },1000);
+    render();
+  }
+  function render(){
+    gridEl.innerHTML='';
+    for(var r=0;r<6;r++){
+      for(var c=0;c<6;c++){
+        var cell=document.createElement('div');
+        var cls='ms-cell'+(given[r][c]?' given':'')+(sel===r*6+c?' sel':'');
+        if(c===2) cls+=' b-end';
+        if(r===1||r===3) cls+=' b-bottom';
+        cell.className=cls;
+        cell.textContent=puzzle[r][c]||'';
+        (function(r,c){ cell.addEventListener('click',function(){ if(!given[r][c]){ sel=r*6+c; render(); } }); })(r,c);
+        gridEl.appendChild(cell);
+      }
+    }
+  }
+  function setVal(v){
+    if(sel<0||won) return;
+    var r=Math.floor(sel/6), c=sel%6;
+    if(given[r][c]) return;
+    puzzle[r][c]=v;
+    render();
+    checkWin();
+  }
+  function checkWin(){
+    for(var r=0;r<6;r++) for(var c=0;c<6;c++) if(!puzzle[r][c]) return;
+    var ok=true;
+    for(var r2=0;r2<6;r2++) for(var c2=0;c2<6;c2++) if(puzzle[r2][c2]!==solution[r2][c2]) ok=false;
+    if(ok){
+      won=true; clearInterval(timer);
+      solvedCount++; solvedEl.textContent=solvedCount;
+      try{ localStorage.setItem('raqam_minisudoku_count',solvedCount); }catch(e){}
+      if(best===0||secs<best){ best=secs; bestEl.textContent=fmtTime(best); try{localStorage.setItem('raqam_minisudoku_best',best);}catch(e){} }
+      setTimeout(function(){
+        var ov=document.createElement('div');
+        ov.style.cssText='position:fixed;inset:0;background:rgba(10,16,39,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:200';
+        ov.innerHTML='<div style="font-family:Cairo,sans-serif;color:#fff;font-size:28px">🎉 أحسنت!</div><div style="color:var(--muted)">الوقت: '+fmtTime(secs)+'</div>';
+        var b=document.createElement('button'); b.className='btn'; b.textContent='لغز جديد';
+        b.addEventListener('click',function(){ document.body.removeChild(ov); newPuzzle(); });
+        ov.appendChild(b); document.body.appendChild(ov);
+      },200);
+    } else {
+      for(var i=1;i<=6;i++){}
+      Array.prototype.forEach.call(gridEl.children,function(el,idx){
+        var r=Math.floor(idx/6), c=idx%6;
+        if(puzzle[r][c] && puzzle[r][c]!==solution[r][c] && !given[r][c]) el.classList.add('bad');
+      });
+    }
+  }
+  for(var n=1;n<=6;n++){
+    (function(n){ var b=document.createElement('button'); b.textContent=n; b.addEventListener('click',function(){ setVal(n); }); padEl.appendChild(b); })(n);
+  }
+  var eraser=document.createElement('button'); eraser.textContent='⌫'; eraser.addEventListener('click',function(){ setVal(0); }); padEl.appendChild(eraser);
+
+  document.getElementById('newBtn').addEventListener('click', newPuzzle);
+  newPuzzle();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Number Factory | Free Clicker/Idle Game | raqam</title>
+<meta name="description" content="Play Number Factory for free: tap to produce numbers, hire workers and machines to upgrade your factory, and watch your output grow automatically.">
+<meta name="keywords" content="number factory game, idle game, clicker game, free number games">
+<link rel="canonical" href="https://raqam.ai/en/number-factory">
+<meta property="og:title" content="Number Factory — raqam">
+<meta property="og:description" content="Tap to produce numbers and upgrade your factory to run automatically.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en">
+<link rel="alternate" hreflang="ar" href="https://raqam.ai/number-factory">
+<link rel="alternate" hreflang="en" href="https://raqam.ai/en/number-factory">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/nav.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-93NPFB6NL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-93NPFB6NL6');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Number Factory","url":"https://raqam.ai/en/number-factory","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .nf-wrap{max-width:460px;margin-inline:auto}
+  .nf-total{text-align:center;padding:18px 0 6px}
+  .nf-total .n{font-family:"Cairo",sans-serif;font-weight:800;font-size:44px;color:#fff}
+  .nf-total .r{color:var(--amber);font-size:14px;font-weight:700}
+  .nf-btn{display:block;width:150px;height:150px;margin:14px auto;border-radius:50%;border:none;cursor:pointer;
+    background:radial-gradient(circle at 35% 30%,#67e8f9,#0891b2 70%);box-shadow:0 10px 0 #075985,0 18px 30px rgba(0,0,0,.4);
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:42px;color:#06122e;transition:transform .08s,box-shadow .08s}
+  .nf-btn:active{transform:translateY(8px);box-shadow:0 2px 0 #075985,0 8px 18px rgba(0,0,0,.3)}
+  .nf-shop{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .nf-item{display:flex;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;transition:border-color .15s,transform .1s}
+  .nf-item:hover{border-color:var(--cyan)}
+  .nf-item:active{transform:scale(.98)}
+  .nf-item.disabled{opacity:.45;cursor:not-allowed}
+  .nf-item .ic{font-size:30px;flex:0 0 auto}
+  .nf-item .mid{flex:1}
+  .nf-item .mid .t{font-weight:800;font-family:"Cairo",sans-serif;font-size:15px;color:#fff}
+  .nf-item .mid .d{color:var(--muted);font-size:12.5px}
+  .nf-item .cost{font-weight:800;color:var(--amber);font-size:14px;white-space:nowrap}
+  .nf-item .cnt{background:var(--card);border-radius:8px;padding:2px 9px;font-size:12px;color:var(--muted);margin-inline-start:4px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap mast">
+  <a href="/en/" class="brand"><span class="mk">×</span><span class="word">raqam</span></a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button><nav class="nav"><a href="/en/">Home</a><a href="/en/games" class="on">Games</a><a href="/en/times-tables">Times Tables</a><a href="/en/mental-math">Mental Math</a><a href="/en/sudoku">Sudoku</a></nav>
+  <span class="grow"></span>
+  <a href="/number-factory" class="lang-btn"><span class="ic">🌐</span>عربي</a>
+</div></header>
+
+<main class="gamewrap">
+  <div class="crumbs"><a href="/en/">Home</a> &larr; <a href="/en/games">Games</a> &larr; Number Factory</div>
+  <div class="ghero" style="display:flex;align-items:center;justify-content:center;font-size:72px">🏭</div>
+  <div class="gtitle"><h1>Number Factory 🏭</h1><p>Tap to produce numbers by hand, then hire workers and machines to produce automatically even while you're away</p></div>
+
+  <div class="ad ad-lead"><span class="lbl">Ad space</span></div>
+
+  <div class="panel nf-wrap">
+    <div class="nf-total">
+      <div class="n" id="total">0</div>
+      <div class="r" id="rate">0 / sec</div>
+    </div>
+    <button class="nf-btn" id="tapBtn">+1</button>
+    <div class="nf-shop" id="shop"></div>
+  </div>
+
+  <div class="prose" style="margin-top:26px;max-width:640px;margin-inline:auto">
+    <h2>How to play Number Factory</h2>
+    <p>Tap the round button to produce one number at a time. Save up enough numbers to hire a "Worker" who produces numbers automatically every second, then upgrade to a "Machine" and a "Factory" to multiply your output. Each purchase raises the cost of the next one slightly. Your progress is saved in your browser &mdash; come back anytime to pick up where you left off!</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="fine">&copy; <span id="yr"></span> raqam.ai &mdash; free number games in English and Arabic.</div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){
+  "use strict";
+  var totalEl=document.getElementById('total'), rateEl=document.getElementById('rate'), shopEl=document.getElementById('shop'), tapBtn=document.getElementById('tapBtn');
+  var ITEMS=[
+    {key:'worker', icon:'🙋', name:'Worker', desc:'+1 number/sec', base:10, rate:1},
+    {key:'machine', icon:'⚙️', name:'Machine', desc:'+5 numbers/sec', base:100, rate:5},
+    {key:'factory', icon:'🏭', name:'Small Factory', desc:'+25 numbers/sec', base:1000, rate:25}
+  ];
+  var state = { total:0, owned:{worker:0,machine:0,factory:0} };
+  try{
+    var saved = JSON.parse(localStorage.getItem('raqam_factory_v1')||'null');
+    if(saved && typeof saved.total==='number') state = saved;
+  }catch(e){}
+
+  function cost(item){ return Math.ceil(item.base * Math.pow(1.15, state.owned[item.key]||0)); }
+  function ratePerSec(){
+    var r=0; ITEMS.forEach(function(it){ r += (state.owned[it.key]||0)*it.rate; });
+    return r;
+  }
+  function fmt(n){
+    n=Math.floor(n);
+    if(n>=1000000) return (n/1000000).toFixed(2)+'M';
+    if(n>=1000) return (n/1000).toFixed(1)+'K';
+    return String(n);
+  }
+  function save(){ try{ localStorage.setItem('raqam_factory_v1', JSON.stringify(state)); }catch(e){} }
+
+  function render(){
+    totalEl.textContent=fmt(state.total);
+    rateEl.textContent=ratePerSec()+' / sec';
+    shopEl.innerHTML='';
+    ITEMS.forEach(function(it){
+      var c=cost(it);
+      var row=document.createElement('div');
+      row.className='nf-item'+(state.total<c?' disabled':'');
+      row.innerHTML='<div class="ic">'+it.icon+'</div>'+
+        '<div class="mid"><div class="t">'+it.name+' <span class="cnt">x'+(state.owned[it.key]||0)+'</span></div><div class="d">'+it.desc+'</div></div>'+
+        '<div class="cost">'+fmt(c)+'</div>';
+      row.addEventListener('click', function(){ buy(it); });
+      shopEl.appendChild(row);
+    });
+  }
+  function buy(it){
+    var c=cost(it);
+    if(state.total<c) return;
+    state.total -= c;
+    state.owned[it.key] = (state.owned[it.key]||0)+1;
+    save(); render();
+  }
+  tapBtn.addEventListener('click', function(){
+    state.total += 1; save(); render();
+  });
+  setInterval(function(){
+    var r=ratePerSec();
+    if(r>0){ state.total += r; save(); render(); }
+  }, 1000);
+  render();
+})();
+</script>
+</body>
+</html>

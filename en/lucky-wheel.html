@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lucky Number Wheel | Free Spin Game | raqam</title>
+<meta name="description" content="Play Lucky Number Wheel for free: spin the wheel and build up the biggest score you can over 10 spins. A simple, fun luck-based game.">
+<meta name="keywords" content="lucky wheel game, spin game, free number games, wheel of fortune">
+<link rel="canonical" href="https://raqam.ai/en/lucky-wheel">
+<meta property="og:title" content="Lucky Number Wheel — raqam">
+<meta property="og:description" content="Spin the wheel and build up the biggest score you can.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en">
+<link rel="alternate" hreflang="ar" href="https://raqam.ai/lucky-wheel">
+<link rel="alternate" hreflang="en" href="https://raqam.ai/en/lucky-wheel">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/nav.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-93NPFB6NL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-93NPFB6NL6');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Lucky Number Wheel","url":"https://raqam.ai/en/lucky-wheel","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .lw-wrap{max-width:360px;margin-inline:auto;text-align:center}
+  .lw-field{position:relative;width:250px;height:250px;margin:10px auto 18px}
+  .lw-wheel{width:100%;height:100%;border-radius:50%;position:relative;border:6px solid var(--card2);box-shadow:0 10px 30px rgba(0,0,0,.4);
+    background:conic-gradient(#22d3ee 0 45deg,#6366f1 45deg 90deg,#a3e635 90deg 135deg,#fb923c 135deg 180deg,#f472b6 180deg 225deg,#fbbf24 225deg 270deg,#60a5fa 270deg 315deg,#f87171 315deg 360deg);
+    transition:transform 3.2s cubic-bezier(.12,.72,.14,1)}
+  .lw-wheel span{position:absolute;top:50%;left:50%;font-family:"Cairo",sans-serif;font-weight:800;font-size:15px;color:#06122e;
+    transform-origin:0 0}
+  .lw-pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:26px;z-index:5;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+  .lw-hub{position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px;background:#fff;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:3}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap mast">
+  <a href="/en/" class="brand"><span class="mk">×</span><span class="word">raqam</span></a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button><nav class="nav"><a href="/en/">Home</a><a href="/en/games" class="on">Games</a><a href="/en/times-tables">Times Tables</a><a href="/en/mental-math">Mental Math</a><a href="/en/sudoku">Sudoku</a></nav>
+  <span class="grow"></span>
+  <a href="/lucky-wheel" class="lang-btn"><span class="ic">🌐</span>عربي</a>
+</div></header>
+
+<main class="gamewrap">
+  <div class="crumbs"><a href="/en/">Home</a> &larr; <a href="/en/games">Games</a> &larr; Lucky Wheel</div>
+  <div class="ghero" style="display:flex;align-items:center;justify-content:center;font-size:72px">🎡</div>
+  <div class="gtitle"><h1>Lucky Number Wheel 🎡</h1><p>Spin the wheel 10 times and build up the biggest score you can &mdash; watch out for the "zero" slot!</p></div>
+
+  <div class="ad ad-lead"><span class="lbl">Ad space</span></div>
+
+  <div class="panel lw-wrap">
+    <div class="hud">
+      <div class="stat"><div class="l">Score</div><div class="v" id="score">0</div></div>
+      <div class="stat"><div class="l">Spin</div><div class="v" id="spin">0 / 10</div></div>
+      <div class="stat"><div class="l">Best</div><div class="v" id="best">0</div></div>
+    </div>
+    <div class="lw-field">
+      <div class="lw-pointer">▼</div>
+      <div class="lw-wheel" id="wheel"></div>
+      <div class="lw-hub"></div>
+    </div>
+    <button class="btn" id="spinBtn" style="width:100%">🎡 Spin the Wheel</button>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn sec" id="newBtn">🔄 New Game</button>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:26px;max-width:640px;margin-inline:auto">
+    <h2>How to play Lucky Number Wheel</h2>
+    <p>Tap "Spin the Wheel" to give it a spin &mdash; it lands on one of eight slots: numbers that get added to your score, an "x2" slot that doubles your current score, or a "zero" slot that adds nothing. You get 10 spins per game &mdash; try to reach the highest score you can before your spins run out!</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="fine">&copy; <span id="yr"></span> raqam.ai &mdash; free number games in English and Arabic.</div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){
+  "use strict";
+  var SEGMENTS=[10,5,20,2,50,0,15,'x2'];
+  var wheelEl=document.getElementById('wheel'), scoreEl=document.getElementById('score'), spinEl=document.getElementById('spin'), bestEl=document.getElementById('best'), spinBtn=document.getElementById('spinBtn');
+  var score=0, spins=0, MAXSPINS=10, curRotation=0, busy=false, over=false;
+  var best=0; try{ best=parseInt(localStorage.getItem('raqam_wheel_best')||'0',10)||0; }catch(e){}
+  bestEl.textContent=best;
+
+  function buildLabels(){
+    wheelEl.innerHTML='';
+    SEGMENTS.forEach(function(v,i){
+      var angle = i*45+22.5;
+      var s=document.createElement('span');
+      s.textContent=v;
+      s.style.transform='rotate('+angle+'deg) translate(78px,-8px)';
+      wheelEl.appendChild(s);
+    });
+  }
+  function spin(){
+    if(busy||over) return;
+    busy=true;
+    var idx=Math.floor(Math.random()*SEGMENTS.length);
+    var segCenter = idx*45+22.5;
+    var targetMod = ((360-segCenter)%360+360)%360;
+    var curMod = ((curRotation%360)+360)%360;
+    var delta = ((targetMod-curMod)+360)%360;
+    curRotation += 5*360 + delta;
+    wheelEl.style.transform='rotate('+curRotation+'deg)';
+    setTimeout(function(){
+      var val=SEGMENTS[idx];
+      if(val==='x2'){ score = score===0 ? 10 : score*2; }
+      else { score += val; }
+      scoreEl.textContent=score;
+      spins++; spinEl.textContent=spins+' / '+MAXSPINS;
+      busy=false;
+      if(spins>=MAXSPINS) finish();
+    },3300);
+  }
+  function finish(){
+    over=true; spinBtn.disabled=true; spinBtn.style.opacity=.5;
+    if(score>best){ best=score; bestEl.textContent=best; try{localStorage.setItem('raqam_wheel_best',best);}catch(e){} }
+    setTimeout(function(){
+      var ov=document.createElement('div');
+      ov.style.cssText='position:fixed;inset:0;background:rgba(10,16,39,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:200';
+      ov.innerHTML='<div style="font-family:Cairo,sans-serif;color:#fff;font-size:28px">🏁 Spins done!</div><div style="color:var(--muted)">Final score: '+score+'</div>';
+      var b=document.createElement('button'); b.className='btn'; b.textContent='New Game';
+      b.addEventListener('click',function(){ document.body.removeChild(ov); reset(); });
+      ov.appendChild(b); document.body.appendChild(ov);
+    },200);
+  }
+  function reset(){
+    score=0; spins=0; over=false; busy=false;
+    scoreEl.textContent='0'; spinEl.textContent='0 / '+MAXSPINS;
+    spinBtn.disabled=false; spinBtn.style.opacity=1;
+    buildLabels();
+  }
+  spinBtn.addEventListener('click', spin);
+  document.getElementById('newBtn').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

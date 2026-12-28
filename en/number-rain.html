@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Number Rain | Free Catching Game | raqam</title>
+<meta name="description" content="Play Number Rain for free: catch falling numbers until their sum hits the target exactly, without going over. A fast, focused number game.">
+<meta name="keywords" content="number rain game, catching game, free number games, target sum game">
+<link rel="canonical" href="https://raqam.ai/en/number-rain">
+<meta property="og:title" content="Number Rain — raqam">
+<meta property="og:description" content="Catch numbers until their sum hits the target exactly.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en">
+<link rel="alternate" hreflang="ar" href="https://raqam.ai/number-rain">
+<link rel="alternate" hreflang="en" href="https://raqam.ai/en/number-rain">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/nav.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-93NPFB6NL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-93NPFB6NL6');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Number Rain","url":"https://raqam.ai/en/number-rain","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .nr-wrap{max-width:380px;margin-inline:auto}
+  .nr-target{text-align:center;margin-bottom:8px;color:var(--muted);font-size:14px}
+  .nr-target b{color:var(--amber);font-family:"Cairo",sans-serif;font-size:20px}
+  .nr-field{display:flex;gap:6px;height:280px;background:#0e1533;border:1px solid var(--line2);border-radius:14px;overflow:hidden;padding:4px}
+  .nr-lane{position:relative;flex:1;border-inline-end:1px dashed rgba(255,255,255,.07)}
+  .nr-lane:last-child{border-inline-end:none}
+  .nr-block{position:absolute;inset-inline:3px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--cyan),var(--indigo));
+    display:flex;align-items:center;justify-content:center;font-family:"Cairo",sans-serif;font-weight:800;font-size:15px;color:#06122e}
+  .nr-catchrow{display:flex;gap:6px;margin-top:8px}
+  .nr-catchbtn{flex:1;height:44px;border-radius:10px;background:var(--card2);border:1px solid var(--line);color:#fff;cursor:pointer;font-size:20px}
+  .nr-catchbtn:hover{border-color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap mast">
+  <a href="/en/" class="brand"><span class="mk">×</span><span class="word">raqam</span></a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button><nav class="nav"><a href="/en/">Home</a><a href="/en/games" class="on">Games</a><a href="/en/times-tables">Times Tables</a><a href="/en/mental-math">Mental Math</a><a href="/en/sudoku">Sudoku</a></nav>
+  <span class="grow"></span>
+  <a href="/number-rain" class="lang-btn"><span class="ic">🌐</span>عربي</a>
+</div></header>
+
+<main class="gamewrap">
+  <div class="crumbs"><a href="/en/">Home</a> &larr; <a href="/en/games">Games</a> &larr; Number Rain</div>
+  <div class="ghero" style="display:flex;align-items:center;justify-content:center;font-size:72px">🌧️</div>
+  <div class="gtitle"><h1>Number Rain 🌧️</h1><p>Catch falling numbers until their sum hits the target exactly &mdash; watch out for overshooting!</p></div>
+
+  <div class="ad ad-lead"><span class="lbl">Ad space</span></div>
+
+  <div class="panel nr-wrap">
+    <div class="hud">
+      <div class="stat"><div class="l">Round</div><div class="v" id="score">0</div></div>
+      <div class="stat"><div class="l">Best</div><div class="v" id="best">0</div></div>
+    </div>
+    <div class="nr-target">Target: <b id="target">0</b> &mdash; Your sum: <b id="sum">0</b></div>
+    <div class="nr-field" id="field"></div>
+    <div class="nr-catchrow" id="catchrow"></div>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn sec" id="newBtn">🔄 New Game</button>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:26px;max-width:640px;margin-inline:auto">
+    <h2>How to play Number Rain</h2>
+    <p>Numbers fall down four lanes. Tap the lane button at the bottom of the screen to catch the lowest falling number in that lane, adding it to your sum. If your sum goes over the target, the game ends. Hit the target exactly to win the round and move on to a faster, harder one. Focus and choose wisely!</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="fine">&copy; <span id="yr"></span> raqam.ai &mdash; free number games in English and Arabic.</div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){
+  "use strict";
+  var LANES=4;
+  var fieldEl=document.getElementById('field'), catchEl=document.getElementById('catchrow'), scoreEl=document.getElementById('score'), bestEl=document.getElementById('best'), targetEl=document.getElementById('target'), sumEl=document.getElementById('sum');
+  var laneEls=[], blocks=[], target=0, sum=0, score=0, speed=38, spawnTimer=null, raf=null, lastT=0, over=false, fieldH=280;
+  var best=0; try{ best=parseInt(localStorage.getItem('raqam_rain_best')||'0',10)||0; }catch(e){}
+  bestEl.textContent=best;
+
+  function buildLanes(){
+    fieldEl.innerHTML=''; laneEls=[];
+    for(var i=0;i<LANES;i++){ var l=document.createElement('div'); l.className='nr-lane'; fieldEl.appendChild(l); laneEls.push(l); }
+    catchEl.innerHTML='';
+    for(var j=0;j<LANES;j++){
+      (function(j){ var b=document.createElement('button'); b.className='nr-catchbtn'; b.textContent='⬇️'; b.addEventListener('click',function(){ catchLane(j); }); catchEl.appendChild(b); })(j);
+    }
+  }
+  function newTarget(){ target = 15+Math.floor(Math.random()*26); sum=0; targetEl.textContent=target; sumEl.textContent=sum; }
+  function spawn(){
+    if(over) return;
+    blocks.push({ lane: Math.floor(Math.random()*LANES), val: 1+Math.floor(Math.random()*9), y: -34, el:null });
+  }
+  function render(){
+    laneEls.forEach(function(l){ l.innerHTML=''; });
+    blocks.forEach(function(b){
+      var el=document.createElement('div'); el.className='nr-block'; el.style.top=b.y+'px'; el.textContent=b.val;
+      laneEls[b.lane].appendChild(el);
+    });
+  }
+  function tick(ts){
+    if(!lastT) lastT=ts;
+    var dt=(ts-lastT)/1000; lastT=ts;
+    if(!over){
+      blocks.forEach(function(b){ b.y += speed*dt; });
+      blocks = blocks.filter(function(b){ return b.y < fieldH; });
+      render();
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  function catchLane(lane){
+    if(over) return;
+    var candidates = blocks.filter(function(b){ return b.lane===lane; });
+    if(!candidates.length) return;
+    candidates.sort(function(a,b){ return b.y-a.y; });
+    var caught = candidates[0];
+    blocks = blocks.filter(function(b){ return b!==caught; });
+    sum += caught.val; sumEl.textContent=sum;
+    render();
+    if(sum===target){
+      score++; scoreEl.textContent=score;
+      speed = Math.min(140, speed+8);
+      setTimeout(newTarget,220);
+    } else if(sum>target){
+      finish();
+    }
+  }
+  function finish(){
+    over=true; clearInterval(spawnTimer);
+    if(score>best){ best=score; bestEl.textContent=best; try{localStorage.setItem('raqam_rain_best',best);}catch(e){} }
+    setTimeout(function(){
+      var ov=document.createElement('div');
+      ov.style.cssText='position:fixed;inset:0;background:rgba(10,16,39,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:200';
+      ov.innerHTML='<div style="font-family:Cairo,sans-serif;color:#fff;font-size:28px">💥 Overshot!</div><div style="color:var(--muted)">Rounds: '+score+'</div>';
+      var b=document.createElement('button'); b.className='btn'; b.textContent='New Game';
+      b.addEventListener('click',function(){ document.body.removeChild(ov); reset(); });
+      ov.appendChild(b); document.body.appendChild(ov);
+    },150);
+  }
+  function reset(){
+    score=0; speed=38; over=false; blocks=[]; lastT=0; scoreEl.textContent='0';
+    buildLanes(); newTarget(); render();
+    clearInterval(spawnTimer); spawnTimer=setInterval(spawn,900);
+    cancelAnimationFrame(raf); raf=requestAnimationFrame(tick);
+  }
+  document.getElementById('newBtn').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

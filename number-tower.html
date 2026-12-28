@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>برج الأرقام | لعبة بناء البرج بالعربية | رقم</title>
+<meta name="description" content="العب برج الأرقام بالعربية مجاناً: اضغط في اللحظة المناسبة لتضع كل طابق فوق الآخر بدقة وابنِ أطول برج ممكن. لعبة توقيت ومهارة ممتعة.">
+<meta name="keywords" content="برج الارقام, لعبة البرج, stack game بالعربي, العاب مهارة, العاب توقيت">
+<link rel="canonical" href="https://raqam.ai/number-tower">
+<meta property="og:title" content="برج الأرقام — رقم">
+<meta property="og:description" content="اضغط في اللحظة المناسبة وابنِ أطول برج أرقام ممكن.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="alternate" hreflang="en" href="https://raqam.ai/en/number-tower">
+<link rel="alternate" hreflang="ar" href="https://raqam.ai/number-tower">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/nav.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-93NPFB6NL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-93NPFB6NL6');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"برج الأرقام","url":"https://raqam.ai/number-tower","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .nt-wrap{max-width:420px;margin-inline:auto}
+  .nt-field{position:relative;overflow:hidden;height:360px;background:linear-gradient(180deg,#0e1533,#111a40);border:1px solid var(--line2);border-radius:16px}
+  .nt-track{position:absolute;inset-inline-start:0;bottom:0;width:100%;transition:transform .18s ease-out}
+  .nt-block{position:absolute;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:"Cairo",sans-serif;font-weight:800;font-size:12px;color:#06122e;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+  .nt-hint{position:absolute;inset-inline:0;top:10px;text-align:center;color:var(--muted);font-size:13px;pointer-events:none}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap mast">
+  <a href="/" class="brand"><span class="mk">×</span><span class="word">رقم</span></a>
+  <button class="menu-btn" aria-label="القائمة" aria-expanded="false">&#9776;</button><nav class="nav"><a href="/">الرئيسية</a><a href="/games" class="on">الألعاب</a><a href="/times-tables">جدول الضرب</a><a href="/mental-math">الحساب الذهني</a><a href="/sudoku">سودوكو</a></nav>
+  <span class="grow"></span>
+  <a href="/en/number-tower" class="lang-btn"><span class="ic">🌐</span>EN</a>
+</div></header>
+
+<main class="gamewrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> ← <a href="/games">الألعاب</a> ← برج الأرقام</div>
+  <div class="ghero" style="display:flex;align-items:center;justify-content:center;font-size:72px">🗼</div>
+  <div class="gtitle"><h1>برج الأرقام 🗼</h1><p>اضغط في اللحظة المناسبة لتضع كل طابق بدقة فوق سابقه — كل خطأ يُضيّق البرج</p></div>
+
+  <div class="ad ad-lead"><span class="lbl">مساحة إعلانية</span></div>
+
+  <div class="panel nt-wrap">
+    <div class="hud">
+      <div class="stat"><div class="l">الطابق</div><div class="v" id="score">0</div></div>
+      <div class="stat"><div class="l">الأفضل</div><div class="v" id="best">0</div></div>
+    </div>
+    <div class="nt-field" id="field">
+      <div class="nt-hint">اضغط في أي مكان للبدء</div>
+      <div class="nt-track" id="track"></div>
+    </div>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn sec" id="newBtn">🔄 لعبة جديدة</button>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:26px;max-width:640px;margin-inline:auto">
+    <h2>كيف تلعب برج الأرقام؟</h2>
+    <p>طابق متحرك ينزلق يمين ويسار فوق البرج. اضغط لإسقاطه بالضبط فوق الطابق الذي تحته — كل رقم على الطابق يمثل ترتيبه في البرج. إذا أسقطته بدقة يبقى بنفس العرض، وإذا أسقطته بإزاحة بسيطة يُقصّ الجزء الزائد ويصغر عرض الطابق التالي. إذا لم يتبقَّ أي تداخل تنتهي اللعبة. ابنِ أطول برج ممكن!</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="fine">© <span id="yr"></span> رقم (raqam.ai) — ألعاب الأرقام والذكاء بالعربية.</div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){
+  "use strict";
+  var FIELD_W=0, BLOCK_H=26, BASE_W=0.62, START_SPEED=1.6;
+  var fieldEl=document.getElementById('field'), trackEl=document.getElementById('track'), scoreEl=document.getElementById('score'), bestEl=document.getElementById('best');
+  var colors=['#22d3ee','#a3e635','#facc15','#fb923c','#f472b6','#c084fc','#60a5fa','#f87171'];
+  var stack=[], cur=null, dir=1, speed=START_SPEED, running=false, started=false, raf=null;
+  var best=0; try{ best=parseInt(localStorage.getItem('raqam_tower_best')||'0',10)||0; }catch(e){}
+  bestEl.textContent=best;
+
+  function fieldWidth(){ return fieldEl.clientWidth; }
+
+  function renderBlock(b){
+    var el=document.createElement('div'); el.className='nt-block';
+    el.style.background=colors[(b.layer-1)%colors.length];
+    el.style.width=b.w+'px';
+    el.style.insetInlineStart=b.left+'px';
+    el.style.bottom=(b.layer-1)*BLOCK_H+'px';
+    el.textContent=b.layer;
+    el.dataset.layer=b.layer;
+    return el;
+  }
+  function redrawAll(){
+    trackEl.innerHTML='';
+    stack.forEach(function(b){ trackEl.appendChild(renderBlock(b)); });
+    if(cur){ cur.el = renderBlock(cur); trackEl.appendChild(cur.el); }
+    var visible = Math.floor(fieldEl.clientHeight/BLOCK_H);
+    var layer = stack.length + (cur?1:0);
+    var shift = Math.max(0,(layer - visible))*BLOCK_H;
+    trackEl.style.transform='translateY('+shift+'px)';
+  }
+  function spawn(){
+    FIELD_W = fieldWidth();
+    var prevW = stack.length ? stack[stack.length-1].w : Math.round(FIELD_W*BASE_W);
+    var left = 0;
+    cur = { layer: stack.length+1, w: prevW, left: 0, x: 0 };
+    dir = Math.random()<0.5 ? -1 : 1;
+    cur.x = dir>0 ? 0 : (FIELD_W - prevW);
+    cur.left = cur.x;
+    redrawAll();
+  }
+  function tick(){
+    if(!running) return;
+    FIELD_W = fieldWidth();
+    cur.x += dir*speed;
+    if(cur.x<=0){ cur.x=0; dir=1; }
+    if(cur.x+cur.w>=FIELD_W){ cur.x=FIELD_W-cur.w; dir=-1; }
+    cur.left=cur.x;
+    if(cur.el){ cur.el.style.insetInlineStart=cur.left+'px'; }
+    raf=requestAnimationFrame(tick);
+  }
+  function place(){
+    if(!started){ started=true; running=true; raf=requestAnimationFrame(tick); return; }
+    if(!running) return;
+    var prev = stack.length ? stack[stack.length-1] : { left:0, w:cur.w };
+    var left = Math.max(cur.left, prev.left);
+    var right = Math.min(cur.left+cur.w, prev.left+prev.w);
+    var overlap = right-left;
+    if(overlap<=4){ return finish(); }
+    stack.push({ layer: cur.layer, left:left, w:overlap });
+    scoreEl.textContent=stack.length;
+    speed = Math.min(5.5, START_SPEED + stack.length*0.12);
+    cur=null;
+    spawn();
+  }
+  function finish(){
+    running=false; cancelAnimationFrame(raf);
+    var sc=stack.length;
+    if(sc>best){ best=sc; bestEl.textContent=best; try{localStorage.setItem('raqam_tower_best',best);}catch(e){} }
+    setTimeout(function(){
+      var ov=document.createElement('div');
+      ov.style.cssText='position:fixed;inset:0;background:rgba(10,16,39,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:200';
+      ov.innerHTML='<div style="font-family:Cairo,sans-serif;color:#fff;font-size:28px">🧱 سقط البرج!</div><div style="color:var(--muted)">الطوابق: '+sc+'</div>';
+      var b=document.createElement('button'); b.className='btn'; b.textContent='لعبة جديدة';
+      b.addEventListener('click',function(){ document.body.removeChild(ov); reset(); });
+      ov.appendChild(b); document.body.appendChild(ov);
+    },150);
+  }
+  function reset(){
+    stack=[]; cur=null; speed=START_SPEED; started=false; running=false;
+    scoreEl.textContent='0';
+    cancelAnimationFrame(raf);
+    spawn();
+  }
+  fieldEl.addEventListener('click', place);
+  fieldEl.addEventListener('touchstart', function(e){ e.preventDefault(); place(); }, {passive:false});
+  document.getElementById('newBtn').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

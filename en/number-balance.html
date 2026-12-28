@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Number Balance | Free Target-Sum Puzzle | raqam</title>
+<meta name="description" content="Play Number Balance for free: pick numbers that add up exactly to the target to balance the scale before time runs out. A fun logic and mental-math game.">
+<meta name="keywords" content="number balance game, target sum puzzle, free number games, logic game">
+<link rel="canonical" href="https://raqam.ai/en/number-balance">
+<meta property="og:title" content="Number Balance — raqam">
+<meta property="og:description" content="Pick numbers that add up to the target to balance the scale.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en">
+<link rel="alternate" hreflang="ar" href="https://raqam.ai/number-balance">
+<link rel="alternate" hreflang="en" href="https://raqam.ai/en/number-balance">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/nav.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-93NPFB6NL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-93NPFB6NL6');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Number Balance","url":"https://raqam.ai/en/number-balance","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .nb-wrap{max-width:440px;margin-inline:auto}
+  .nb-target{text-align:center;margin-bottom:10px;color:var(--muted);font-size:14px}
+  .nb-target b{color:var(--amber);font-family:"Cairo",sans-serif;font-size:20px}
+  .nb-scale{position:relative;height:120px;margin-bottom:16px}
+  .nb-post{position:absolute;bottom:0;inset-inline-start:50%;transform:translateX(50%);width:8px;height:60px;background:var(--line2);border-radius:4px}
+  .nb-beam{position:absolute;bottom:58px;inset-inline-start:50%;width:220px;height:8px;background:var(--cyan);border-radius:4px;transform-origin:50% 50%;transition:transform .25s ease;margin-inline-start:-110px}
+  .nb-pan{position:absolute;bottom:-26px;width:70px;height:26px;border:3px solid currentColor;border-top:none;border-radius:0 0 14px 14px}
+  .nb-pan.l{inset-inline-start:0;color:var(--lime)}
+  .nb-pan.r{inset-inline-start:150px;color:var(--amber)}
+  .nb-tiles{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:10px}
+  .nb-tile{width:56px;height:56px;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:19px;color:#fff;cursor:pointer;transition:background .12s,transform .12s}
+  .nb-tile.sel{background:linear-gradient(135deg,var(--cyan),var(--indigo));color:#06122e;transform:translateY(-4px)}
+  .nb-tile.bad{background:rgba(248,113,113,.35);border-color:var(--red)}
+  .nb-tile.ok{background:rgba(163,230,53,.35);border-color:var(--lime)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap mast">
+  <a href="/en/" class="brand"><span class="mk">×</span><span class="word">raqam</span></a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button><nav class="nav"><a href="/en/">Home</a><a href="/en/games" class="on">Games</a><a href="/en/times-tables">Times Tables</a><a href="/en/mental-math">Mental Math</a><a href="/en/sudoku">Sudoku</a></nav>
+  <span class="grow"></span>
+  <a href="/number-balance" class="lang-btn"><span class="ic">🌐</span>عربي</a>
+</div></header>
+
+<main class="gamewrap">
+  <div class="crumbs"><a href="/en/">Home</a> &larr; <a href="/en/games">Games</a> &larr; Number Balance</div>
+  <div class="ghero" style="display:flex;align-items:center;justify-content:center;font-size:72px">⚖️</div>
+  <div class="gtitle"><h1>Number Balance ⚖️</h1><p>Pick numbers from the set that add up exactly to the target to balance the scale</p></div>
+
+  <div class="ad ad-lead"><span class="lbl">Ad space</span></div>
+
+  <div class="panel nb-wrap">
+    <div class="hud">
+      <div class="stat"><div class="l">Score</div><div class="v" id="score">0</div></div>
+      <div class="stat"><div class="l">Time</div><div class="v" id="time">90</div></div>
+      <div class="stat"><div class="l">Best</div><div class="v" id="best">0</div></div>
+    </div>
+    <div class="nb-target">Target: <b id="target">0</b> &mdash; Your sum: <b id="sum">0</b></div>
+    <div class="nb-scale">
+      <div class="nb-post"></div>
+      <div class="nb-beam" id="beam">
+        <div class="nb-pan l"></div>
+        <div class="nb-pan r"></div>
+      </div>
+    </div>
+    <div class="nb-tiles" id="tiles"></div>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn sec" id="newBtn">🔄 New Game</button>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:26px;max-width:640px;margin-inline:auto">
+    <h2>How to play Number Balance</h2>
+    <p>You're given a set of number tiles and a target shown above the scale. Tap tiles to select them and add them to the left pan &mdash; when your selected sum matches the target exactly, the scale balances and you score a point and get a new round. If your sum goes over the target, your selection clears automatically. Solve as many rounds as you can before time runs out (90 seconds)!</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="fine">&copy; <span id="yr"></span> raqam.ai &mdash; free number games in English and Arabic.</div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){
+  "use strict";
+  var tilesEl=document.getElementById('tiles'), beamEl=document.getElementById('beam'), sumEl=document.getElementById('sum'), targetEl=document.getElementById('target');
+  var scoreEl=document.getElementById('score'), timeEl=document.getElementById('time'), bestEl=document.getElementById('best');
+  var N=6, vals=[], sel=[], target=0, score=0, secs=90, timer=null, over=false, locked=false;
+  var best=0; try{ best=parseInt(localStorage.getItem('raqam_balance_best')||'0',10)||0; }catch(e){}
+  bestEl.textContent=best;
+
+  function round(){
+    vals=[];
+    for(var i=0;i<N;i++) vals.push(1+Math.floor(Math.random()*12));
+    var idx=[0,1,2,3,4,5].sort(function(){return Math.random()-0.5;});
+    var subsetSize = Math.random()<0.5?2:3;
+    var sum=0;
+    for(var k=0;k<subsetSize;k++) sum+=vals[idx[k]];
+    target=sum;
+    sel=[]; targetEl.textContent=target;
+    draw();
+  }
+  function curSum(){ return sel.reduce(function(a,i){return a+vals[i];},0); }
+  function draw(){
+    tilesEl.innerHTML='';
+    vals.forEach(function(v,i){
+      var t=document.createElement('div'); t.className='nb-tile'+(sel.indexOf(i)>=0?' sel':'');
+      t.textContent=v;
+      t.addEventListener('click', function(){ tap(i); });
+      tilesEl.appendChild(t);
+    });
+    var s=curSum();
+    sumEl.textContent=s;
+    var deg=Math.max(-20,Math.min(20,(s-target)*4));
+    beamEl.style.transform='rotate('+deg+'deg)';
+  }
+  function flashAll(cls){
+    Array.prototype.forEach.call(tilesEl.children,function(el,i){ if(sel.indexOf(i)>=0) el.classList.add(cls); });
+  }
+  function tap(i){
+    if(over||locked) return;
+    var p=sel.indexOf(i);
+    if(p>=0){ sel.splice(p,1); draw(); return; }
+    sel.push(i); draw();
+    var s=curSum();
+    if(s===target){
+      locked=true; flashAll('ok'); score++; scoreEl.textContent=score;
+      setTimeout(round,260);
+    } else if(s>target){
+      locked=true; flashAll('bad');
+      setTimeout(function(){ sel=[]; locked=false; draw(); },320);
+    }
+  }
+  function tick(){
+    if(over) return;
+    secs--; timeEl.textContent=Math.max(0,secs);
+    if(secs<=0) finish();
+  }
+  function finish(){
+    over=true; clearInterval(timer);
+    if(score>best){ best=score; bestEl.textContent=best; try{localStorage.setItem('raqam_balance_best',best);}catch(e){} }
+    setTimeout(function(){
+      var ov=document.createElement('div');
+      ov.style.cssText='position:fixed;inset:0;background:rgba(10,16,39,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:200';
+      ov.innerHTML='<div style="font-family:Cairo,sans-serif;color:#fff;font-size:28px">⏱️ Time&#39;s up!</div><div style="color:var(--muted)">Score: '+score+'</div>';
+      var b=document.createElement('button'); b.className='btn'; b.textContent='New Game';
+      b.addEventListener('click',function(){ document.body.removeChild(ov); reset(); });
+      ov.appendChild(b); document.body.appendChild(ov);
+    },150);
+  }
+  function reset(){
+    score=0; secs=90; over=false; locked=false;
+    scoreEl.textContent='0'; timeEl.textContent='90';
+    clearInterval(timer); timer=setInterval(tick,1000);
+    round();
+  }
+  document.getElementById('newBtn').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

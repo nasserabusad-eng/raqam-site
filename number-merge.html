@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ادمج الأرقام | لعبة دمج الأرقام بالعربية | رقم</title>
+<meta name="description" content="العب ادمج الأرقام بالعربية مجاناً: أسقط البلاطات في الأعمدة وادمج المتشابهة لتحصل على أرقام أكبر. لعبة دمج مسلية وتُلعب في المتصفح.">
+<meta name="keywords" content="ادمج الارقام, لعبة دمج, العاب ارقام, number merge بالعربي, لعبة اسقاط">
+<link rel="canonical" href="https://raqam.ai/number-merge">
+<meta property="og:title" content="ادمج الأرقام — رقم">
+<meta property="og:description" content="أسقط البلاطات وادمج المتشابهة لتحصل على أرقام أكبر.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="alternate" hreflang="en" href="https://raqam.ai/en/number-merge">
+<link rel="alternate" hreflang="ar" href="https://raqam.ai/number-merge">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/nav.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-93NPFB6NL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-93NPFB6NL6');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ادمج الأرقام","url":"https://raqam.ai/number-merge","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .nm-wrap{max-width:420px;margin-inline:auto}
+  .nm-next{text-align:center;margin-bottom:10px}
+  .nm-next .tile{display:inline-flex}
+  .nm-board{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;background:#0e1533;border:1px solid var(--line2);border-radius:16px;padding:8px;height:320px}
+  .nm-lane{display:flex;flex-direction:column-reverse;gap:5px;cursor:pointer;border-radius:10px;padding:4px;transition:background .1s}
+  .nm-lane:hover{background:rgba(34,211,238,.08)}
+  .nm-lane.over{outline:2px solid var(--red)}
+  .tile{width:100%;aspect-ratio:1.6;display:flex;align-items:center;justify-content:center;border-radius:8px;font-family:"Cairo",sans-serif;font-weight:800;font-size:15px;color:#06122e;flex:0 0 auto;animation:rq-pop .18s}
+  .t2{background:#a3e635}.t4{background:#facc15}.t8{background:#fb923c}.t16{background:#f87171;color:#fff}
+  .t32{background:#f472b6;color:#fff}.t64{background:#c084fc;color:#fff}.t128{background:#60a5fa;color:#fff}
+  .t256{background:#22d3ee;color:#06122e}.t512{background:#6366f1;color:#fff}.t1024{background:#fbbf24}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap mast">
+  <a href="/" class="brand"><span class="mk">×</span><span class="word">رقم</span></a>
+  <button class="menu-btn" aria-label="القائمة" aria-expanded="false">&#9776;</button><nav class="nav"><a href="/">الرئيسية</a><a href="/games" class="on">الألعاب</a><a href="/times-tables">جدول الضرب</a><a href="/mental-math">الحساب الذهني</a><a href="/sudoku">سودوكو</a></nav>
+  <span class="grow"></span>
+  <a href="/en/number-merge" class="lang-btn"><span class="ic">🌐</span>EN</a>
+</div></header>
+
+<main class="gamewrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> ← <a href="/games">الألعاب</a> ← ادمج الأرقام</div>
+  <div class="ghero" style="display:flex;align-items:center;justify-content:center;font-size:72px">🧲</div>
+  <div class="gtitle"><h1>ادمج الأرقام 🧲</h1><p>أسقط البلاطة في أحد الأعمدة الخمسة — إذا طابقت البلاطة التي فوقها تدمجان لرقم أكبر</p></div>
+
+  <div class="ad ad-lead"><span class="lbl">مساحة إعلانية</span></div>
+
+  <div class="panel nm-wrap">
+    <div class="hud">
+      <div class="stat"><div class="l">النقاط</div><div class="v" id="score">0</div></div>
+      <div class="stat"><div class="l">الأفضل</div><div class="v" id="best">0</div></div>
+      <div class="stat"><div class="l">التالي</div><div class="v" id="nextVal">2</div></div>
+    </div>
+    <div class="nm-board" id="board"></div>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn sec" id="newBtn">🔄 لعبة جديدة</button>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:26px;max-width:640px;margin-inline:auto">
+    <h2>كيف تلعب ادمج الأرقام؟</h2>
+    <p>اضغط على أحد الأعمدة الخمسة لإسقاط البلاطة الظاهرة في خانة "التالي" أعلى ذلك العمود. إذا كانت قيمتها تساوي قيمة البلاطة التي في أعلى العمود، تندمج البلاطتان في بلاطة واحدة بضعف القيمة وتحصل على نقاط. إذا اختلفت القيم، تُضاف البلاطة فوق الكومة فقط. احذر — إذا امتلأ أحد الأعمدة (6 بلاطات) تنتهي اللعبة. حاول الوصول لأعلى رقم ممكن قبل أن تمتلئ الأعمدة!</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="fine">© <span id="yr"></span> رقم (raqam.ai) — ألعاب الأرقام والذكاء بالعربية.</div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){
+  "use strict";
+  var LANES=5, MAXH=6;
+  var boardEl=document.getElementById('board'), scoreEl=document.getElementById('score'), bestEl=document.getElementById('best'), nextEl=document.getElementById('nextVal');
+  var lanes=[], laneEls=[], score=0, next=2, over=false;
+  var best=0; try{ best=parseInt(localStorage.getItem('raqam_merge_best')||'0',10)||0; }catch(e){}
+  bestEl.textContent=best;
+
+  function laneClass(v){ return v<=1024 ? 't'+v : 't1024'; }
+  function newNext(){ next = Math.random()<0.75 ? 2 : 4; nextEl.textContent=next; }
+
+  function build(){
+    boardEl.innerHTML=''; laneEls=[]; lanes=[];
+    for(var i=0;i<LANES;i++){
+      lanes.push([]);
+      var l=document.createElement('div'); l.className='nm-lane';
+      (function(i){ l.addEventListener('click',function(){ drop(i); }); })(i);
+      boardEl.appendChild(l); laneEls.push(l);
+    }
+  }
+  function render(i){
+    var l=laneEls[i]; l.innerHTML='';
+    lanes[i].forEach(function(v){
+      var t=document.createElement('div'); t.className='tile '+laneClass(v); t.textContent=v;
+      l.appendChild(t);
+    });
+  }
+  function drop(i){
+    if(over) return;
+    var lane=lanes[i];
+    if(lane.length>0 && lane[lane.length-1]===next){
+      var merged=next*2;
+      lane[lane.length-1]=merged;
+      score+=merged; scoreEl.textContent=score;
+    } else {
+      lane.push(next);
+    }
+    render(i);
+    if(lane.length>MAXH){ laneEls[i].classList.add('over'); return finish(); }
+    newNext();
+  }
+  function finish(){
+    over=true;
+    if(score>best){ best=score; bestEl.textContent=best; try{localStorage.setItem('raqam_merge_best',best);}catch(e){} }
+    setTimeout(function(){
+      var ov=document.createElement('div');
+      ov.style.cssText='position:fixed;inset:0;background:rgba(10,16,39,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:200';
+      ov.innerHTML='<div style="font-family:Cairo,sans-serif;color:#fff;font-size:28px">📦 امتلأ العمود!</div><div style="color:var(--muted)">النقاط: '+score+'</div>';
+      var b=document.createElement('button'); b.className='btn'; b.textContent='لعبة جديدة';
+      b.addEventListener('click',function(){ document.body.removeChild(ov); reset(); });
+      ov.appendChild(b); document.body.appendChild(ov);
+    },150);
+  }
+  function reset(){
+    score=0; over=false; scoreEl.textContent='0';
+    build(); for(var i=0;i<LANES;i++) render(i);
+    newNext();
+  }
+  document.getElementById('newBtn').addEventListener('click',reset);
+  reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>قفزة الأرقام | لعبة تسلّق صاعد بالعربية | رقم</title>
+<meta name="description" content="العب قفزة الأرقام بالعربية مجاناً: خطّط مسارك واقفز من حجر إلى حجر أكبر منه حتى تصل للقمة. لعبة منطق وتخطيط ممتعة.">
+<meta name="keywords" content="قفزة الارقام, لعبة تسلق, العاب منطق بالعربي, لعبة تخطيط">
+<link rel="canonical" href="https://raqam.ai/number-hop">
+<meta property="og:title" content="قفزة الأرقام — رقم">
+<meta property="og:description" content="اقفز من حجر إلى حجر أكبر منه حتى تصل للقمة.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="alternate" hreflang="en" href="https://raqam.ai/en/number-hop">
+<link rel="alternate" hreflang="ar" href="https://raqam.ai/number-hop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/nav.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-93NPFB6NL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-93NPFB6NL6');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"قفزة الأرقام","url":"https://raqam.ai/number-hop","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .nh-wrap{max-width:380px;margin-inline:auto}
+  .nh-ladder{display:flex;flex-direction:column-reverse;gap:8px}
+  .nh-row{display:flex;gap:8px;justify-content:center}
+  .nh-stone{width:62px;height:46px;border-radius:10px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:16px;color:#fff;cursor:pointer;transition:transform .1s,background .12s}
+  .nh-stone.used{background:linear-gradient(135deg,var(--lime),#4d7c0f);color:#06122e;cursor:default}
+  .nh-stone.bad{background:rgba(248,113,113,.4);border-color:var(--red)}
+  .nh-stone.dim{opacity:.4;cursor:default}
+  .nh-stone:not(.dim):not(.used):hover{transform:translateY(-3px);border-color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap mast">
+  <a href="/" class="brand"><span class="mk">×</span><span class="word">رقم</span></a>
+  <button class="menu-btn" aria-label="القائمة" aria-expanded="false">&#9776;</button><nav class="nav"><a href="/">الرئيسية</a><a href="/games" class="on">الألعاب</a><a href="/times-tables">جدول الضرب</a><a href="/mental-math">الحساب الذهني</a><a href="/sudoku">سودوكو</a></nav>
+  <span class="grow"></span>
+  <a href="/en/number-hop" class="lang-btn"><span class="ic">🌐</span>EN</a>
+</div></header>
+
+<main class="gamewrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> ← <a href="/games">الألعاب</a> ← قفزة الأرقام</div>
+  <div class="ghero" style="display:flex;align-items:center;justify-content:center;font-size:72px">🐸</div>
+  <div class="gtitle"><h1>قفزة الأرقام 🐸</h1><p>خطّط مسارك مسبقاً، ثم اقفز صفاً بصف من حجر إلى حجر أكبر منه حتى تصل للقمة</p></div>
+
+  <div class="ad ad-lead"><span class="lbl">مساحة إعلانية</span></div>
+
+  <div class="panel nh-wrap">
+    <div class="hud">
+      <div class="stat"><div class="l">النقاط</div><div class="v" id="score">0</div></div>
+      <div class="stat"><div class="l">الصف</div><div class="v" id="row">0 / 8</div></div>
+      <div class="stat"><div class="l">الأفضل</div><div class="v" id="best">0</div></div>
+    </div>
+    <div class="nh-ladder" id="ladder"></div>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn sec" id="newBtn">🔄 لعبة جديدة</button>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:26px;max-width:640px;margin-inline:auto">
+    <h2>كيف تلعب قفزة الأرقام؟</h2>
+    <p>أمامك سلّم من 8 صفوف، كل صف فيه 3 أحجار بأرقام مختلفة. انظر إلى السلّم كاملاً وخطّط مسارك قبل أن تبدأ. اضغط على أي حجر في الصف الأول لتبدأ، ثم يجب أن تقفز للصف الذي فوقه مباشرة على حجر رقمه أكبر من الحجر الذي أنت عليه. إذا اخترت حجراً أصغر أو يساويه تسقط وتنتهي الجولة. صِل إلى القمة لتحصل على أعلى نقاط!</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="fine">© <span id="yr"></span> رقم (raqam.ai) — ألعاب الأرقام والذكاء بالعربية.</div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){
+  "use strict";
+  var ROWS=8, STONES=3;
+  var ladderEl=document.getElementById('ladder'), scoreEl=document.getElementById('score'), rowEl=document.getElementById('row'), bestEl=document.getElementById('best');
+  var board=[], curRow=-1, curVal=-1, score=0, over=false;
+  var best=0; try{ best=parseInt(localStorage.getItem('raqam_hop_best')||'0',10)||0; }catch(e){}
+  bestEl.textContent=best;
+
+  function buildBoard(){
+    board=[];
+    var golden = 1+Math.floor(Math.random()*12);
+    for(var r=0;r<ROWS;r++){
+      var row=[];
+      for(var j=0;j<STONES;j++) row.push(1+Math.floor(Math.random()*(12+r*9)));
+      var pos=Math.floor(Math.random()*STONES);
+      row[pos]=golden;
+      board.push(row);
+      golden += 3+Math.floor(Math.random()*10);
+    }
+  }
+  function render(){
+    ladderEl.innerHTML='';
+    for(var r=0;r<ROWS;r++){
+      var rowEl2=document.createElement('div'); rowEl2.className='nh-row';
+      board[r].forEach(function(v,j){
+        var s=document.createElement('div'); s.className='nh-stone';
+        s.textContent=v;
+        var reachable = (r===curRow+1) && !over;
+        if(r<=curRow) s.classList.add(r<curRow?'dim':'');
+        if(r===curRow){ /* mark the one used */ }
+        if(!reachable && r!==curRow) s.classList.add('dim');
+        s.addEventListener('click', function(rr,vv){ return function(){ hop(rr,vv); }; }(r,v));
+        rowEl2.appendChild(s);
+      });
+      ladderEl.appendChild(rowEl2);
+    }
+    rowEl.textContent=(curRow+1)+' / '+ROWS;
+  }
+  function hop(r,v){
+    if(over) return;
+    if(r!==curRow+1) return;
+    if(curRow>=0 && v<=curVal){
+      over=true;
+      render();
+      flashBad(r,v);
+      return finish();
+    }
+    curRow=r; curVal=v;
+    if(curRow===ROWS-1){
+      score += ROWS;
+      scoreEl.textContent=score;
+      return setTimeout(newRound,350);
+    }
+    render();
+  }
+  function flashBad(r,v){
+    var rowDiv=ladderEl.children[r];
+    Array.prototype.forEach.call(rowDiv.children,function(el){ if(parseInt(el.textContent,10)===v) el.classList.add('bad'); });
+  }
+  function finish(){
+    if(score>best){ best=score; bestEl.textContent=best; try{localStorage.setItem('raqam_hop_best',best);}catch(e){} }
+    setTimeout(function(){
+      var ov=document.createElement('div');
+      ov.style.cssText='position:fixed;inset:0;background:rgba(10,16,39,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:200';
+      ov.innerHTML='<div style="font-family:Cairo,sans-serif;color:#fff;font-size:28px">💦 سقطت في الماء!</div><div style="color:var(--muted)">النقاط: '+score+'</div>';
+      var b=document.createElement('button'); b.className='btn'; b.textContent='لعبة جديدة';
+      b.addEventListener('click',function(){ document.body.removeChild(ov); reset(); });
+      ov.appendChild(b); document.body.appendChild(ov);
+    },250);
+  }
+  function newRound(){
+    curRow=-1; curVal=-1; over=false;
+    buildBoard(); render();
+  }
+  function reset(){
+    score=0; scoreEl.textContent='0';
+    newRound();
+  }
+  document.getElementById('newBtn').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

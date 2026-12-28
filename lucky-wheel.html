@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>دولاب الحظ الرقمي | لعبة الدوران بالعربية | رقم</title>
+<meta name="description" content="العب دولاب الحظ الرقمي بالعربية مجاناً: أدر الدولاب واجمع أكبر رصيد ممكن خلال 10 دورات. لعبة حظ وتسلية بسيطة.">
+<meta name="keywords" content="دولاب الحظ, لعبة عجلة الحظ, lucky wheel بالعربي, العاب حظ, العاب بسيطة">
+<link rel="canonical" href="https://raqam.ai/lucky-wheel">
+<meta property="og:title" content="دولاب الحظ الرقمي — رقم">
+<meta property="og:description" content="أدر الدولاب واجمع أكبر رصيد ممكن خلال 10 دورات.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="alternate" hreflang="en" href="https://raqam.ai/en/lucky-wheel">
+<link rel="alternate" hreflang="ar" href="https://raqam.ai/lucky-wheel">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/nav.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-93NPFB6NL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-93NPFB6NL6');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"دولاب الحظ الرقمي","url":"https://raqam.ai/lucky-wheel","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .lw-wrap{max-width:360px;margin-inline:auto;text-align:center}
+  .lw-field{position:relative;width:250px;height:250px;margin:10px auto 18px}
+  .lw-wheel{width:100%;height:100%;border-radius:50%;position:relative;border:6px solid var(--card2);box-shadow:0 10px 30px rgba(0,0,0,.4);
+    background:conic-gradient(#22d3ee 0 45deg,#6366f1 45deg 90deg,#a3e635 90deg 135deg,#fb923c 135deg 180deg,#f472b6 180deg 225deg,#fbbf24 225deg 270deg,#60a5fa 270deg 315deg,#f87171 315deg 360deg);
+    transition:transform 3.2s cubic-bezier(.12,.72,.14,1)}
+  .lw-wheel span{position:absolute;top:50%;left:50%;font-family:"Cairo",sans-serif;font-weight:800;font-size:15px;color:#06122e;
+    transform-origin:0 0}
+  .lw-pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:26px;z-index:5;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+  .lw-hub{position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px;background:#fff;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:3}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap mast">
+  <a href="/" class="brand"><span class="mk">×</span><span class="word">رقم</span></a>
+  <button class="menu-btn" aria-label="القائمة" aria-expanded="false">&#9776;</button><nav class="nav"><a href="/">الرئيسية</a><a href="/games" class="on">الألعاب</a><a href="/times-tables">جدول الضرب</a><a href="/mental-math">الحساب الذهني</a><a href="/sudoku">سودوكو</a></nav>
+  <span class="grow"></span>
+  <a href="/en/lucky-wheel" class="lang-btn"><span class="ic">🌐</span>EN</a>
+</div></header>
+
+<main class="gamewrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> ← <a href="/games">الألعاب</a> ← دولاب الحظ</div>
+  <div class="ghero" style="display:flex;align-items:center;justify-content:center;font-size:72px">🎡</div>
+  <div class="gtitle"><h1>دولاب الحظ الرقمي 🎡</h1><p>أدر الدولاب 10 مرات واجمع أكبر رصيد ممكن — احذر خانة "صفر"!</p></div>
+
+  <div class="ad ad-lead"><span class="lbl">مساحة إعلانية</span></div>
+
+  <div class="panel lw-wrap">
+    <div class="hud">
+      <div class="stat"><div class="l">الرصيد</div><div class="v" id="score">0</div></div>
+      <div class="stat"><div class="l">الدورة</div><div class="v" id="spin">0 / 10</div></div>
+      <div class="stat"><div class="l">الأفضل</div><div class="v" id="best">0</div></div>
+    </div>
+    <div class="lw-field">
+      <div class="lw-pointer">▼</div>
+      <div class="lw-wheel" id="wheel"></div>
+      <div class="lw-hub"></div>
+    </div>
+    <button class="btn" id="spinBtn" style="width:100%">🎡 أدر الدولاب</button>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn sec" id="newBtn">🔄 لعبة جديدة</button>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:26px;max-width:640px;margin-inline:auto">
+    <h2>كيف تلعب دولاب الحظ الرقمي؟</h2>
+    <p>اضغط "أدر الدولاب" لتدويره — يتوقف على إحدى الخانات الثمانية: أرقام تُضاف لرصيدك، أو خانة "×2" التي تضاعف رصيدك الحالي، أو خانة "صفر" التي لا تضيف شيئاً. لديك 10 دورات في كل لعبة — حاول الوصول لأعلى رصيد ممكن قبل انتهاء دوراتك!</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="fine">© <span id="yr"></span> رقم (raqam.ai) — ألعاب الأرقام والذكاء بالعربية.</div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){
+  "use strict";
+  var SEGMENTS=[10,5,20,2,50,0,15,'x2'];
+  var wheelEl=document.getElementById('wheel'), scoreEl=document.getElementById('score'), spinEl=document.getElementById('spin'), bestEl=document.getElementById('best'), spinBtn=document.getElementById('spinBtn');
+  var score=0, spins=0, MAXSPINS=10, curRotation=0, busy=false, over=false;
+  var best=0; try{ best=parseInt(localStorage.getItem('raqam_wheel_best')||'0',10)||0; }catch(e){}
+  bestEl.textContent=best;
+
+  function buildLabels(){
+    wheelEl.innerHTML='';
+    SEGMENTS.forEach(function(v,i){
+      var angle = i*45+22.5;
+      var s=document.createElement('span');
+      s.textContent=v;
+      s.style.transform='rotate('+angle+'deg) translate(78px,-8px)';
+      wheelEl.appendChild(s);
+    });
+  }
+  function spin(){
+    if(busy||over) return;
+    busy=true;
+    var idx=Math.floor(Math.random()*SEGMENTS.length);
+    var segCenter = idx*45+22.5;
+    var targetMod = ((360-segCenter)%360+360)%360;
+    var curMod = ((curRotation%360)+360)%360;
+    var delta = ((targetMod-curMod)+360)%360;
+    curRotation += 5*360 + delta;
+    wheelEl.style.transform='rotate('+curRotation+'deg)';
+    setTimeout(function(){
+      var val=SEGMENTS[idx];
+      if(val==='x2'){ score = score===0 ? 10 : score*2; }
+      else { score += val; }
+      scoreEl.textContent=score;
+      spins++; spinEl.textContent=spins+' / '+MAXSPINS;
+      busy=false;
+      if(spins>=MAXSPINS) finish();
+    },3300);
+  }
+  function finish(){
+    over=true; spinBtn.disabled=true; spinBtn.style.opacity=.5;
+    if(score>best){ best=score; bestEl.textContent=best; try{localStorage.setItem('raqam_wheel_best',best);}catch(e){} }
+    setTimeout(function(){
+      var ov=document.createElement('div');
+      ov.style.cssText='position:fixed;inset:0;background:rgba(10,16,39,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:200';
+      ov.innerHTML='<div style="font-family:Cairo,sans-serif;color:#fff;font-size:28px">🏁 انتهت الدورات!</div><div style="color:var(--muted)">الرصيد النهائي: '+score+'</div>';
+      var b=document.createElement('button'); b.className='btn'; b.textContent='لعبة جديدة';
+      b.addEventListener('click',function(){ document.body.removeChild(ov); reset(); });
+      ov.appendChild(b); document.body.appendChild(ov);
+    },200);
+  }
+  function reset(){
+    score=0; spins=0; over=false; busy=false;
+    scoreEl.textContent='0'; spinEl.textContent='0 / '+MAXSPINS;
+    spinBtn.disabled=false; spinBtn.style.opacity=1;
+    buildLabels();
+  }
+  spinBtn.addEventListener('click', spin);
+  document.getElementById('newBtn').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

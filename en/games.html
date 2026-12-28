@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/nav.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-93NPFB6NL6"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-93NPFB6NL6');</script>
 <script type="application/ld+json">
@@ -27,7 +28,7 @@
 
 <header class="top"><div class="wrap mast">
   <a href="/en/" class="brand"><span class="mk">×</span><span class="word">raqam</span></a>
-  <nav class="nav"><a href="/en/">Home</a><a href="/en/games" class="on">Games</a><a href="/en/times-tables">Times Tables</a><a href="/en/sudoku">Sudoku</a><a href="/en/mental-math">Mental Math</a></nav>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button><nav class="nav"><a href="/en/">Home</a><a href="/en/games" class="on">Games</a><a href="/en/times-tables">Times Tables</a><a href="/en/sudoku">Sudoku</a><a href="/en/mental-math">Mental Math</a></nav>
   <span class="grow"></span>
   <a href="/games" class="lang-btn"><span class="ic">🌐</span>عربي</a>
 </div></header>
@@ -43,6 +44,15 @@
     </div>
   </section>
 
+  <div class="filter-bar">
+    <span class="fpill on" data-filter="all">All</span>
+    <span class="fpill" data-filter="daily">🔐 Daily</span>
+    <span class="fpill" data-filter="speed">⚡ Speed &amp; Memory</span>
+    <span class="fpill" data-filter="logic">🧩 Logic &amp; Math</span>
+    <span class="fpill" data-filter="classic">🎮 Classics</span>
+    <span class="fpill" data-filter="learn">📚 Learn</span>
+  </div>
+
   <div class="ad ad-lead"><span class="lbl">Ad space</span></div>
 
   <a class="promo-banner" href="https://bkam.ai/?utm_source=raqam&amp;utm_medium=banner&amp;utm_campaign=games" target="_blank" rel="noopener">
@@ -55,12 +65,15 @@
     </div>
   </a>
 
+  <section class="gsec" data-cat="daily">
   <div class="sec-h"><h2>🔐 Daily Puzzles</h2><p>A new puzzle every day — keep your streak alive.</p></div>
   <div class="grid">
     <a class="tool" href="/en/game-daily-number"><div class="thumb"><span>🔐</span></div><span class="tag">Daily</span><div class="b"><h3>Daily Number</h3><div class="d">Guess the secret number in 6 tries.</div></div></a>
     <a class="tool" href="/en/game-equation"><div class="thumb"><span>➗</span></div><span class="tag">Daily</span><div class="b"><h3>Equation of the Day</h3><div class="d">Guess the secret math equation.</div></div></a>
   </div>
+</section>
 
+  <section class="gsec" data-cat="speed">
   <div class="sec-h" style="margin-top:36px"><h2>⚡ Speed &amp; Memory</h2><p>Test your speed and focus.</p></div>
   <div class="grid">
     <a class="tool" href="/en/game-math-sprint"><div class="thumb"><span>⚡</span></div><span class="tag">60 sec</span><div class="b"><h3>Math Sprint</h3><div class="d">How many problems can you solve in a minute?</div></div></a>
@@ -69,7 +82,9 @@
     <a class="tool" href="/en/sum-ten"><div class="thumb"><span>🔟</span></div><span class="tag">New</span><div class="b"><h3>Sum to Ten</h3><div class="d">Pick two numbers that add up to 10 before time's up.</div></div></a>
     <a class="tool" href="/en/memory-chain"><div class="thumb"><span>🔗</span></div><span class="tag">New</span><div class="b"><h3>Memory Chain</h3><div class="d">Memorize the number sequence and repeat it.</div></div></a>
   </div>
+</section>
 
+  <section class="gsec" data-cat="logic">
   <div class="sec-h" style="margin-top:36px"><h2>🧩 Logic &amp; Math</h2><p>Think, plan, and calculate.</p></div>
   <div class="grid">
     <a class="tool" href="/en/make-24"><div class="thumb"><span>🧮</span></div><span class="tag">New</span><div class="b"><h3>Make 24</h3><div class="d">Combine 4 numbers to reach exactly 24.</div></div></a>
@@ -80,14 +95,18 @@
     <a class="tool" href="/en/lightsout"><div class="thumb"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3Gqr8cNvaHecl4CfmnUHSrGscwp/hf_20260923_121458_609f9936-3143-4911-a905-f3a3f909a8e6.png" alt="Lights Out"></div><span class="tag">Brain</span><div class="b"><h3>Lights Out</h3><div class="d">Turn off every light in the fewest clicks.</div></div></a>
     <a class="tool" href="/en/guess"><div class="thumb"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3Gqr8cNvaHecl4CfmnUHSrGscwp/hf_20260923_121458_39986424-73f6-4631-9818-f2f191a613a0.png" alt="Guess the Number"></div><span class="tag">Guessing</span><div class="b"><h3>Guess the Number</h3><div class="d">Guess the secret number in as few tries as possible.</div></div></a>
   </div>
+</section>
 
+  <section class="gsec" data-cat="classic">
   <div class="sec-h" style="margin-top:36px"><h2>🎮 Classics</h2><p>Beloved games with a number twist.</p></div>
   <div class="grid">
     <a class="tool" href="/en/game2048"><div class="thumb"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3Gqr8cNvaHecl4CfmnUHSrGscwp/hf_20260923_070124_98746f41-7aec-4fa2-afb1-25e5ee84ef5d.png" alt="2048"></div><span class="tag">Popular</span><div class="b"><h3>2048</h3><div class="d">Merge the tiles until you reach 2048.</div></div></a>
     <a class="tool" href="/en/number-snake"><div class="thumb"><span>🐍</span></div><span class="tag">New</span><div class="b"><h3>Number Snake</h3><div class="d">Eat the numbers in ascending order.</div></div></a>
     <a class="tool" href="/en/puzzle15"><div class="thumb"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3Gqr8cNvaHecl4CfmnUHSrGscwp/hf_20260923_121458_e482d21f-337f-4f93-afb5-f38696363441.png" alt="15 Puzzle"></div><span class="tag">Sliding</span><div class="b"><h3>15 Puzzle</h3><div class="d">Arrange the sliding tiles from 1 to 15.</div></div></a>
   </div>
+</section>
 
+  <section class="gsec" data-cat="learn">
   <div class="sec-h" style="margin-top:36px"><h2>📚 Learn</h2><p>Tables and core skills.</p></div>
   <div class="grid">
     <a class="tool" href="/en/times-tables"><div class="thumb"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3Gqr8cNvaHecl4CfmnUHSrGscwp/hf_20260923_070124_4fbbff6a-c1a6-4f6f-b13f-262eef8e4c49.png" alt="Times Tables"></div><span class="tag">Learn + Practice</span><div class="b"><h3>Times Tables</h3><div class="d">Learn the tables and practice them.</div></div></a>
@@ -96,6 +115,7 @@
     <a class="tool" href="/en/squares"><div class="thumb"><span>²</span></div><span class="tag">Learn</span><div class="b"><h3>Squares &amp; Roots</h3><div class="d">Squares and square roots from 1 to 20.</div></div></a>
     <a class="tool" href="/en/printables"><div class="thumb"><span>📄</span></div><span class="tag">Print</span><div class="b"><h3>Printable Worksheets</h3><div class="d">Printable times table worksheets.</div></div></a>
   </div>
+</section>
 
 </main>
 

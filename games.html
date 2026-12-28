@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/nav.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-93NPFB6NL6"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-93NPFB6NL6');</script>
 <script type="application/ld+json">
@@ -28,7 +29,7 @@
 
 <header class="top"><div class="wrap mast">
   <a href="/" class="brand"><span class="mk">×</span><span class="word">رقم</span></a>
-  <nav class="nav"><a href="/">الرئيسية</a><a href="/games" class="on">الألعاب</a><a href="/times-tables">جدول الضرب</a><a href="/sudoku">سودوكو</a><a href="/printables">أوراق العمل</a></nav>
+  <button class="menu-btn" aria-label="القائمة" aria-expanded="false">&#9776;</button><nav class="nav"><a href="/">الرئيسية</a><a href="/games" class="on">الألعاب</a><a href="/times-tables">جدول الضرب</a><a href="/sudoku">سودوكو</a><a href="/printables">أوراق العمل</a></nav>
   <span class="grow"></span>
   <a href="/en/games" class="lang-btn"><span class="ic">🌐</span>EN</a>
 </div></header>
@@ -44,6 +45,15 @@
     </div>
   </section>
 
+  <div class="filter-bar">
+    <span class="fpill on" data-filter="all">الكل</span>
+    <span class="fpill" data-filter="daily">🔐 يومي</span>
+    <span class="fpill" data-filter="speed">⚡ سرعة وذاكرة</span>
+    <span class="fpill" data-filter="logic">🧩 منطق ورياضيات</span>
+    <span class="fpill" data-filter="classic">🎮 كلاسيكيات</span>
+    <span class="fpill" data-filter="learn">📚 تعلّم</span>
+  </div>
+
   <div class="ad ad-lead"><span class="lbl">مساحة إعلانية</span></div>
   <a class="promo-banner" href="https://bkam.ai/?utm_source=raqam&amp;utm_medium=banner&amp;utm_campaign=games" target="_blank" rel="noopener">
     <div class="pb-art"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3Gqr8cNvaHecl4CfmnUHSrGscwp/hf_20261107_194317_ce045d79-43bb-45af-8270-32767d477d8e.png" alt="بكم — قارن أسعار المنتجات" loading="lazy"></div>
@@ -55,12 +65,15 @@
     </div>
   </a>
 
+  <section class="gsec" data-cat="daily">
   <div class="sec-h"><h2>🔐 ألغاز يومية</h2><p>لغز جديد كل يوم — حافظ على سلسلتك.</p></div>
   <div class="grid">
     <a class="tool" href="/game-daily-number"><div class="thumb"><span>🔐</span></div><span class="tag">يومي</span><div class="b"><h3>لغز الرقم اليومي</h3><div class="d">خمّن الرقم السري في 6 محاولات.</div></div></a>
     <a class="tool" href="/game-equation"><div class="thumb"><span>➗</span></div><span class="tag">يومي</span><div class="b"><h3>معادلة اليوم</h3><div class="d">خمّن المعادلة الحسابية السرية.</div></div></a>
   </div>
+</section>
 
+  <section class="gsec" data-cat="speed">
   <div class="sec-h" style="margin-top:36px"><h2>⚡ سرعة وذاكرة</h2><p>اختبر سرعتك وتركيزك.</p></div>
   <div class="grid">
     <a class="tool" href="/game-math-sprint"><div class="thumb"><span>⚡</span></div><span class="tag">60 ثانية</span><div class="b"><h3>سباق الحساب</h3><div class="d">كم مسألة تحلّ في دقيقة؟</div></div></a>
@@ -69,7 +82,9 @@
     <a class="tool" href="/sum-ten"><div class="thumb"><span>🔟</span></div><span class="tag">جديد</span><div class="b"><h3>اجمع لعشرة</h3><div class="d">اختر رقمين مجموعهما 10 قبل نفاد الوقت.</div></div></a>
     <a class="tool" href="/memory-chain"><div class="thumb"><span>🔗</span></div><span class="tag">جديد</span><div class="b"><h3>سلسلة الذاكرة</h3><div class="d">احفظ تسلسل الأرقام وكرّره.</div></div></a>
   </div>
+</section>
 
+  <section class="gsec" data-cat="logic">
   <div class="sec-h" style="margin-top:36px"><h2>🧩 منطق ورياضيات</h2><p>فكّر، خطّط، واحسب.</p></div>
   <div class="grid">
     <a class="tool" href="/make-24"><div class="thumb"><span>🧮</span></div><span class="tag">جديد</span><div class="b"><h3>اصنع 24</h3><div class="d">اجمع 4 أرقام للوصول إلى 24.</div></div></a>
@@ -80,14 +95,18 @@
     <a class="tool" href="/lightsout"><div class="thumb"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3Gqr8cNvaHecl4CfmnUHSrGscwp/hf_20260923_121458_609f9936-3143-4911-a905-f3a3f909a8e6.png" alt="أطفئ الأنوار"></div><span class="tag">ذكاء</span><div class="b"><h3>أطفئ الأنوار</h3><div class="d">أطفئ كل الأضواء بأقل عدد من الضغطات.</div></div></a>
     <a class="tool" href="/guess"><div class="thumb"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3Gqr8cNvaHecl4CfmnUHSrGscwp/hf_20260923_121458_39986424-73f6-4631-9818-f2f191a613a0.png" alt="خمّن الرقم"></div><span class="tag">تخمين</span><div class="b"><h3>خمّن الرقم</h3><div class="d">خمّن الرقم السري بأقل عدد محاولات.</div></div></a>
   </div>
+</section>
 
+  <section class="gsec" data-cat="classic">
   <div class="sec-h" style="margin-top:36px"><h2>🎮 كلاسيكيات</h2><p>ألعاب محبوبة بلمسة أرقام.</p></div>
   <div class="grid">
     <a class="tool" href="/game2048"><div class="thumb"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3Gqr8cNvaHecl4CfmnUHSrGscwp/hf_20260923_070124_98746f41-7aec-4fa2-afb1-25e5ee84ef5d.png" alt="2048"></div><span class="tag">شائع</span><div class="b"><h3>2048</h3><div class="d">ادمج الأرقام حتى تصل إلى 2048.</div></div></a>
     <a class="tool" href="/number-snake"><div class="thumb"><span>🐍</span></div><span class="tag">جديد</span><div class="b"><h3>ثعبان الأرقام</h3><div class="d">كُل الأرقام بالترتيب التصاعدي.</div></div></a>
     <a class="tool" href="/puzzle15"><div class="thumb"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3Gqr8cNvaHecl4CfmnUHSrGscwp/hf_20260923_121458_e482d21f-337f-4f93-afb5-f38696363441.png" alt="لغز الخمسة عشر"></div><span class="tag">ترتيب</span><div class="b"><h3>لغز الخمسة عشر</h3><div class="d">رتّب الأرقام المنزلقة من 1 إلى 15.</div></div></a>
   </div>
+</section>
 
+  <section class="gsec" data-cat="learn">
   <div class="sec-h" style="margin-top:36px"><h2>📚 تعلّم</h2><p>جداول ومهارات أساسية.</p></div>
   <div class="grid">
     <a class="tool" href="/times-tables"><div class="thumb"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3Gqr8cNvaHecl4CfmnUHSrGscwp/hf_20260923_070124_4fbbff6a-c1a6-4f6f-b13f-262eef8e4c49.png" alt="جدول الضرب"></div><span class="tag">تعلّم + تدرّب</span><div class="b"><h3>جدول الضرب</h3><div class="d">تعلّم الجداول وتدرّب عليها.</div></div></a>
@@ -96,6 +115,7 @@
     <a class="tool" href="/squares"><div class="thumb"><span>²</span></div><span class="tag">تعلّم</span><div class="b"><h3>مربّعات الأعداد</h3><div class="d">المربّعات والجذور من 1 إلى 20.</div></div></a>
     <a class="tool" href="/printables"><div class="thumb"><span>📄</span></div><span class="tag">طباعة</span><div class="b"><h3>أوراق العمل</h3><div class="d">أوراق تمارين جدول الضرب للطباعة.</div></div></a>
   </div>
+</section>
 
 </main>
 
